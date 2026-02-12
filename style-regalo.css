@@ -1,0 +1,321 @@
+/* --- FUNDAMENTOS Y FONDO --- */
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #1d3557, #0f172a);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    overflow-x: hidden;
+    min-height: 100vh;
+    padding-bottom: 50px;
+}
+
+/* --- POLAROIDS LATERALES (GRANDES Y REALISTAS) --- */
+.side-decor {
+    position: fixed; 
+    top: 0; 
+    width: 220px; 
+    height: 100vh;
+    display: flex; 
+    flex-direction: column; 
+    justify-content: space-around;
+    align-items: center; 
+    z-index: 1;
+}
+
+.left { left: 40px; }
+.right { right: 40px; }
+
+.mini-polaroid {
+    width: 170px; /* Tamaño grande solicitado */
+    background: white; 
+    padding: 12px 12px 28px 12px; 
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border-radius: 2px;
+}
+
+.mini-polaroid img { 
+    width: 100%; 
+    height: 160px; /* Proporción para fotos grandes */
+    object-fit: cover; 
+    border: 1px solid #eee;
+}
+
+/* Inclinaciones aleatorias sutiles */
+.p1 { transform: rotate(-8deg); } 
+.p2 { transform: rotate(5deg); } 
+.p3 { transform: rotate(-4deg); }
+.p4 { transform: rotate(8deg); } 
+.p5 { transform: rotate(-6deg); } 
+.p6 { transform: rotate(12deg); }
+
+/* Efecto Zoom al pasar el mouse */
+.mini-polaroid:hover { 
+    transform: scale(1.2) rotate(0deg) !important; 
+    z-index: 10; 
+    box-shadow: 0 25px 50px rgba(0,0,0,0.9);
+}
+
+/* --- CONTENIDO CENTRAL --- */
+.content { 
+    position: relative; 
+    z-index: 2; 
+    padding: 60px 20px; 
+}
+
+.title { 
+    font-size: clamp(1.8rem, 4vw, 2.5rem); 
+    margin-bottom: 40px; 
+    font-weight: 800; 
+    color: #f1faee;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* --- TARJETAS DE RAZONES DINÁMICAS --- */
+.reasons-container { 
+    max-width: 480px; 
+    margin: 0 auto 50px; 
+}
+
+.reason-card {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 22px;
+    margin-bottom: 15px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    font-weight: 500;
+    font-size: 1.05rem;
+    cursor: default;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    opacity: 0;
+    animation: slideUp 0.8s ease forwards;
+}
+
+/* Animación de balanceo suave continuo */
+@keyframes floatReason {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+.anim-1 { animation: slideUp 0.8s ease forwards, floatReason 3s ease-in-out infinite 0.8s; animation-delay: 0.2s, 1s; }
+.anim-2 { animation: slideUp 0.8s ease forwards, floatReason 3.5s ease-in-out infinite 0.8s; animation-delay: 0.4s, 1.2s; }
+.anim-3 { animation: slideUp 0.8s ease forwards, floatReason 4s ease-in-out infinite 0.8s; animation-delay: 0.6s, 1.4s; }
+.anim-4 { animation: slideUp 0.8s ease forwards, floatReason 3.2s ease-in-out infinite 0.8s; animation-delay: 0.8s, 1.6s; }
+
+/* Interacción al tocar la frase */
+.reason-card:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: scale(1.05) !important;
+    border-color: #ffb703;
+    color: #ffb703;
+    box-shadow: 0 10px 25px rgba(255, 183, 3, 0.2);
+}
+
+@keyframes slideUp { 
+    from { transform: translateY(30px); opacity: 0; } 
+    to { transform: translateY(0); opacity: 1; } 
+}
+
+/* --- SECCIÓN DEL REGALO --- */
+.gift-section { margin-top: 40px; }
+
+#big-gift { 
+    font-size: 8rem; 
+    cursor: pointer; 
+    display: inline-block;
+    filter: drop-shadow(0 0 20px rgba(255, 183, 3, 0.3));
+    animation: giftBounce 2s infinite;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#big-gift:hover { transform: scale(1.2); }
+
+@keyframes giftBounce {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.15) rotate(5deg); }
+}
+
+#instruction { margin-bottom: 20px; color: #a8dadc; font-style: italic; }
+
+/* --- SORPRESA FINAL --- */
+.birthday-text {
+    font-size: clamp(3.5rem, 12vw, 5.5rem);
+    font-weight: 800;
+    background: linear-gradient(to bottom, #ffb703, #fb8500);
+    -webkit-background-clip: text; 
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 5px 15px rgba(251, 133, 0, 0.4));
+}
+
+.final-phrase {
+    font-size: 1.25rem;
+    max-width: 550px;
+    margin: 0 auto 45px;
+    line-height: 1.7;
+    font-weight: 300;
+    color: #f1faee;
+    font-style: italic;
+}
+
+.back-home-btn {
+    display: inline-block;
+    background: #e63946;
+    color: white;
+    text-decoration: none;
+    padding: 16px 45px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: 0.3s;
+    box-shadow: 0 10px 20px rgba(230, 57, 70, 0.4);
+}
+
+.back-home-btn:hover {
+    background: white;
+    color: #e63946;
+    transform: translateY(-5px);
+}
+
+/* --- ESTADOS Y ANIMACIONES DE TRANSICIÓN --- */
+.hidden { display: none; }
+
+.hidden-out { 
+    opacity: 0; 
+    transform: scale(0); 
+    transition: 0.6s cubic-bezier(0.6, -0.28, 0.735, 0.045); 
+}
+
+.visible-in { 
+    animation: popIn 0.8s cubic-bezier(0.17, 0.89, 0.32, 1.49) forwards; 
+}
+
+@keyframes popIn { 
+    from { transform: scale(0.5); opacity: 0; } 
+    to { transform: scale(1); opacity: 1; } 
+}
+
+/* --- CARRUSEL INFINITO --- */
+.carousel-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 40px auto;
+    overflow: hidden; /* Esconde lo que sale del cuadro */
+    position: relative;
+    padding: 10px 0;
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+.carousel-track {
+    display: flex;
+    width: calc(200px * 6); /* Ancho de cada foto multiplicado por total */
+    animation: scrollInfinite 20s linear infinite;
+}
+
+.carousel-slide {
+    width: 200px;
+    padding: 0 10px;
+    flex-shrink: 0;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+}
+
+.carousel-slide img:hover {
+    transform: scale(1.1);
+    border-color: #ffb703;
+}
+
+/* Animación de desplazamiento */
+@keyframes scrollInfinite {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-200px * 4)); } /* Desplaza hasta la mitad (las originales) */
+}
+
+/* Pausar al pasar el mouse */
+.carousel-container:hover .carousel-track {
+    animation-play-state: paused;
+}
+
+/* --- RESPONSIVIDAD OPTIMIZADA --- */
+
+/* Pantallas grandes (Desktops) */
+@media (min-width: 951px) {
+    .content { padding: 60px 240px; }
+}
+
+/* Tablets y pantallas medianas (Fotos pasan de los lados a una fila) */
+@media (max-width: 950px) {
+    body { 
+        overflow-y: auto; 
+        display: flex;
+        flex-direction: column; /* Alinea fotos arriba y contenido abajo */
+    }
+
+    .side-decor {
+        position: relative; /* Ya no están fijas a los lados */
+        width: 100%;
+        height: auto;
+        flex-direction: row; 
+        justify-content: center;
+        gap: 15px;
+        padding: 30px 10px;
+        top: auto; left: auto; right: auto;
+        order: 1; /* Las pone primero en el flujo */
+    }
+
+    .content { 
+        order: 2;
+        padding: 20px; 
+    }
+
+    .mini-polaroid {
+        width: 130px;
+        transform: rotate(0deg) !important; /* Estabilidad visual */
+    }
+    .mini-polaroid img { height: 120px; }
+}
+
+/* Celulares (Fotos en carrusel horizontal para que no ocupen toda la pantalla) */
+@media (max-width: 480px) {
+    .side-decor {
+        display: flex;
+        flex-wrap: nowrap; /* Tira horizontal */
+        justify-content: flex-start;
+        overflow-x: auto; /* Scroll para ver las fotos */
+        padding: 20px;
+        -webkit-overflow-scrolling: touch;
+        gap: 15px;
+    }
+    
+    /* Ocultar barra de scroll para estética */
+    .side-decor::-webkit-scrollbar { display: none; }
+
+    .mini-polaroid {
+        flex: 0 0 auto; 
+        width: 110px;
+    }
+    .mini-polaroid img { height: 100px; }
+
+    .title {
+        font-size: 1.6rem;
+        margin-bottom: 25px;
+    }
+
+    .reason-card {
+        font-size: 0.95rem;
+        margin: 0 10px 12px 10px; /* Padding para que no toquen el borde */
+    }
+
+    .birthday-text { font-size: 2.5rem; }
+    
+    #big-gift { font-size: 5rem; }
+}

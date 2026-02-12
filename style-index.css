@@ -1,0 +1,250 @@
+:root {
+    --text-dark: #1d3557;
+    --accent-red: #d00000;  /* Rojo vibrante para el título */
+    --heart-red: #ff0000;   /* Rojo puro para los corazones */
+    --btn-grad: linear-gradient(45deg, #d00000, #9b2226);
+}
+
+/* Reset y Bloqueo de Scroll */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;      
+    padding: 20px;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* FONDO AZUL DINÁMICO */
+.animated-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -2;
+    background: linear-gradient(-45deg, #d1e9ff, #bbdefb, #a2d2ff, #e3f2fd);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#particles-container {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Estilos de los botones unificados */
+.btn-custom {
+    position: relative;
+    display: inline-block;
+    width: 100%; /* Para que en móviles ocupen el mismo ancho */
+    max-width: 320px;
+    margin: 10px auto;
+    padding: 1.2rem 2rem;
+    background: var(--btn-grad);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 25px rgba(208, 0, 0, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+}
+
+.btn-custom:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(208, 0, 0, 0.5);
+    border-color: white;
+}
+
+/* El brillo blanco que recorre el botón */
+.btn-glow {
+    position: absolute;
+    top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.btn-custom:hover .btn-glow { opacity: 1; }
+
+/* Ajuste específico para la tarjeta contenedora */
+.glass-card {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 3rem 2rem;
+    border-radius: 50px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 500px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* PÉTALOS REALISTAS */
+.petal {
+    position: absolute;
+    border-radius: 150% 0 150% 150%;
+    background: linear-gradient(to bottom right, #d00000, #800000);
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    animation: fall linear forwards, swing ease-in-out infinite alternate;
+}
+
+/* CORAZONES ROJO VIBRANTE */
+.heart-particle {
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    background: var(--heart-red);
+    transform: rotate(45deg);
+    animation: fall linear forwards;
+    filter: drop-shadow(0 2px 5px rgba(255, 0, 0, 0.3));
+}
+.heart-particle::before, .heart-particle::after {
+    content: '';
+    position: absolute;
+    width: 100%; height: 100%;
+    background: inherit;
+    border-radius: 50%;
+}
+.heart-particle::before { left: -50%; }
+.heart-particle::after { top: -50%; }
+
+/* BRILLOS */
+.glitter {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    filter: blur(1px);
+    animation: fall linear forwards, flash 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+@keyframes swing {
+    0% { margin-left: 0px; }
+    100% { margin-left: 40px; }
+}
+
+@keyframes flash {
+    0% { opacity: 0.3; } 100% { opacity: 1; }
+}
+
+/* TARJETA GLASSMORPISM */
+.glass-card {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 3.5rem 2rem;
+    border-radius: 50px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 600px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(3rem, 8vw, 4.5rem);
+    color: var(--accent-red);
+    margin-bottom: 1.2rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+.subtitle {
+    color: var(--text-dark);
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+    opacity: 0.9;
+}
+
+/* BOTÓN ROJO */
+.btn-start {
+    position: relative;
+    display: inline-block;
+    padding: 1.2rem 3.5rem;
+    background: var(--btn-grad);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 25px rgba(208, 0, 0, 0.3);
+}
+
+.btn-start:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(208, 0, 0, 0.5);
+}
+
+.btn-glow {
+    position: absolute;
+    top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.btn-start:hover .btn-glow { opacity: 1; }
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+
+@media (max-width: 768px) {
+    .glass-card {
+        width: 100%;         /* Usa el máximo ancho disponible */
+        max-width: 350px;    /* Pero no más de esto en móviles */
+        padding: 2rem 1.5rem; /* Reducimos el espacio interno */
+        border-radius: 30px; 
+    }
+
+    .title {
+        font-size: 2.2rem;   /* Un tamaño más manejable para móvil */
+        line-height: 1.2;
+    }
+
+    .subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 2rem;
+    }
+
+    .btn-start {
+        width: 100%;         /* El botón se vuelve más fácil de presionar */
+        padding: 1rem;
+        font-size: 1rem;
+    }
+}
+
+/* Para celulares muy pequeños (iPhone SE, etc.) */
+@media (max-width: 360px) {
+    .glass-card {
+        padding: 1.5rem 1rem;
+    }
+    
+    .title {
+        font-size: 1.8rem;
+    }
+}

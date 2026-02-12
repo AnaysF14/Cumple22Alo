@@ -1,0 +1,197 @@
+/* --- Base y Reset --- */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #050510;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+}
+
+/* Fondo de partículas */
+.stars-background {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+    z-index: -2;
+}
+
+#constellationCanvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#universe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 2;
+}
+
+/* --- Cabecera Adaptable --- */
+.constellation-header {
+    position: absolute;
+    top: 20px;
+    width: 100%;
+    text-align: center;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.constellation-header h1 {
+    font-weight: 200;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+/* --- Estrellas (Fotos) --- */
+.star-photo {
+    position: absolute;
+    top: 0; left: 0;
+    width: 50px; /* Tamaño base móvil */
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    will-change: transform;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease, filter 0.3s ease;
+    filter: brightness(0.8);
+}
+
+.star-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.star-photo:hover {
+    filter: brightness(1.1);
+    border-color: #fff;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 40px rgba(173, 216, 230, 0.4);
+    z-index: 100;
+}
+
+/* Efecto al click */
+.star-active {
+    animation: starPulse 0.5s forwards;
+}
+
+/* --- Modal Galáctico --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0; top: 0; 
+    width: 100%; height: 100%;
+    background: radial-gradient(circle at center, rgba(10, 20, 40, 0.98) 0%, #000 100%);
+    backdrop-filter: blur(10px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.modal-content {
+    width: auto;
+    max-width: 90%;
+    max-height: 60%;
+    border-radius: 15px;
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+    animation: floatingGlow 4s ease-in-out infinite;
+}
+
+#caption {
+    margin-top: 20px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    text-align: center;
+    max-width: 90%;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+.close {
+    position: absolute;
+    top: 15px; right: 20px;
+    color: white; 
+    font-size: 35px;
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+.back-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    
+    /* Eliminar estilo de enlace por defecto */
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.8);
+    
+    /* Tipografía y estilo */
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 300;
+    
+    /* Transición suave para el efecto hover */
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+/* Efecto al pasar el mouse (Hover) */
+.back-btn:hover {
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 
+                 0 0 20px rgba(173, 216, 230, 0.5);
+    transform: translateX(5px); /* Pequeño movimiento a la derecha */
+}
+
+.back-btn:hover::before {
+    transform: translateX(-5px); /* La flecha se mueve al lado opuesto */
+}
+
+/* --- MEDIA QUERIES (Ajustes Escritorio) --- */
+@media (min-width: 768px) {
+    .constellation-header { top: 40px; }
+    .constellation-header h1 { font-size: 2rem; letter-spacing: 8px; }
+    .star-photo { width: 75px; height: 75px; }
+    #caption { font-size: 1.5rem; margin-top: 30px; }
+    .modal-content { max-height: 75%; border-radius: 25px; }
+    .close { top: 30px; right: 40px; font-size: 50px; }
+    .back-btn {
+        top: 15px;
+        left: 15px;
+        font-size: 0.75rem;
+        letter-spacing: 2px;
+    }
+}
+
+/* --- Animaciones --- */
+@keyframes floatingGlow {
+    0%, 100% { transform: translateY(0); box-shadow: 0 0 25px rgba(255, 255, 255, 0.4); border-color: rgba(255, 255, 255, 0.9); }
+    50% { transform: translateY(-15px); box-shadow: 0 0 50px rgba(173, 216, 230, 0.7); border-color: rgba(173, 216, 230, 1); }
+}
+
+@keyframes starPulse {
+    0% { transform: scale(1); box-shadow: 0 0 0px #fff; }
+    50% { transform: scale(1.2); box-shadow: 0 0 40px #fff; }
+    100% { transform: scale(1); box-shadow: 0 0 10px #fff; }
+}

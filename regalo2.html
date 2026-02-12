@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Sorpresa Especial!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style-regalo.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div class="side-decor left">
+        <div class="mini-polaroid p1"><img src="alo.jpg"></div>
+        <div class="mini-polaroid p2"><img src="alo3.png"></div>
+    </div>
+
+    <div class="side-decor right">
+        <div class="mini-polaroid p4"><img src="23.jpeg"></div>
+        <div class="mini-polaroid p5"><img src="alo2.jpg"></div>
+    </div>
+
+    <main class="content">
+        <h1 class="title">Eres especial para mi porque...</h1>
+        
+        <div class="reasons-container">
+            <div class="reason-card anim-1"> Eres un libro que uno no quiere terminar de leer nunca, porque cada página revela algo más asombroso</div>
+            <div class="reason-card anim-2"> Iluminas a todos los que te rodean</div>
+            <div class="reason-card anim-3"> Eres el ejemplo perfecto de que se puede ser exitosa siendo una persona excepcional</div>
+            <div class="reason-card anim-4"> Tenerte cerca es un recordatorio de que las personas buenas existen</div>
+        </div>
+        
+        <div class="carousel-container">
+    <div class="carousel-track">
+        <div class="carousel-slide"><img src="foto11.jpeg" alt="Momento 1"></div>
+        <div class="carousel-slide"><img src="foto12.jpeg" alt="Momento 2"></div>
+        <div class="carousel-slide"><img src="foto21.jpeg" alt="Momento 3"></div>
+        <div class="carousel-slide"><img src="foto8.jpeg" alt="Momento 4"></div>
+        <div class="carousel-slide"><img src="foto20.jpeg" alt="Momento 1"></div>
+        <div class="carousel-slide"><img src="foto17.jpeg" alt="Momento 2"></div>
+    </div>
+</div>
+
+        <div class="gift-section">
+            <div id="gift-container">
+                <p id="instruction">Toca el regalo para tu última sorpresa...</p>
+                <div id="big-gift" onclick="celebrate()">🎁</div>
+            </div>
+
+            <div id="final-surprise" class="hidden">
+                <h2 class="birthday-text">¡FELICES 22!</h2>
+                <p class="final-phrase">"Que este nuevo año de vida sea tan increíble como lo eres tú para mí. Gracias por existir."</p>
+                
+                <a href="regalo.html" class="back-home-btn">⬅ Volver al inicio</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function celebrate() {
+            document.getElementById('gift-container').classList.add('hidden-out');
+            
+            setTimeout(() => {
+                document.getElementById('gift-container').style.display = 'none';
+                const final = document.getElementById('final-surprise');
+                final.classList.remove('hidden');
+                final.classList.add('visible-in');
+
+                // Explosión de confeti profesional
+                const duration = 4 * 1000;
+                const end = Date.now() + duration;
+
+                (function frame() {
+                    confetti({
+                        particleCount: 7,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0, y: 0.6 },
+                        colors: ['#ffb703', '#fb8500', '#e63946']
+                    });
+                    confetti({
+                        particleCount: 7,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1, y: 0.6 },
+                        colors: ['#ffb703', '#fb8500', '#e63946']
+                    });
+
+                    if (Date.now() < end) {
+                        requestAnimationFrame(frame);
+                    }
+                }());
+            }, 500);
+        }
+    </script>
+</body>
+</html>

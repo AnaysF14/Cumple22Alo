@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tus Sorpresas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="animated-bg"></div>
+    <div id="particles-container"></div>
+
+<main class="main-layout">
+    <h2 class="floating-title">Elige una sorpresa</h2>
+    
+    <a href="index.html" class="home-btn">
+        <span></span> Inicio
+    </a>
+
+    <div class="envelope-grid">
+        <div class="envelope-row">
+            <a href="fotos.html" class="envelope-wrapper">
+                <div class="envelope env-wine">
+                    <div class="flap"></div>
+                    <div class="pocket"></div>
+                    <div class="letter-inner">📸</div>
+                </div>
+            </a>
+
+            <a href="carta.html" class="envelope-wrapper">
+                <div class="envelope env-blue-light">
+                    <div class="flap"></div>
+                    <div class="pocket"></div>
+                    <div class="letter-inner">✉️</div>
+                </div>
+            </a>
+
+            <a href="regalo2.html" class="envelope-wrapper">
+                <div class="envelope env-blue-dark">
+                    <div class="flap"></div>
+                    <div class="pocket"></div>
+                    <div class="letter-inner">❤️</div>
+                </div>
+            </a>
+        </div>
+    </div>
+</main>
+
+    <div id="modal" class="modal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

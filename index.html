@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenida Especial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style-index.css">
+</head>
+<body>
+    <div class="animated-bg"></div>
+    
+<main class="welcome-container">
+    <div class="glass-card">
+        <h1 class="title">¡Feliz Cumpleaños!</h1>
+        <p class="subtitle">Un pequeño detalle preparado con mucho amor para alguien excepcional.</p>
+        
+        <a href="regalo.html" class="btn-custom">
+            <span>Empezar sorpresa</span>
+            <div class="btn-glow"></div>
+        </a>
+
+        <a href="cartas.html" class="btn-custom">
+            <span>Descubre...</span>
+            <div class="btn-glow"></div>
+        </a>
+    </div>
+</main>
+
+    <div id="particles-container"></div>
+
+    <script>
+        function startRealisticRain() {
+            const container = document.getElementById('particles-container');
+            
+            setInterval(() => {
+                const randomType = Math.random();
+                const p = document.createElement('div');
+                
+                if (randomType > 0.4) {
+                    // PÉTALOS REALISTAS
+                    p.className = 'petal';
+                    const size = Math.random() * 15 + 10 + 'px';
+                    p.style.width = size;
+                    p.style.height = size;
+                    // Tonos rojos oscuros para pétalos
+                    const hues = ['#a4161a', '#ba181b', '#660708', '#e5383b'];
+                    p.style.background = hues[Math.floor(Math.random() * hues.length)];
+                } else if (randomType > 0.1) {
+                    // CORAZONES ROJO OSCURO
+                    p.className = 'heart-particle';
+                    const size = Math.random() * 8 + 12 + 'px';
+                    p.style.setProperty('--size', size);
+                } else {
+                    // DESTELLOS DE LUZ
+                    p.className = 'glitter';
+                    const size = Math.random() * 3 + 2 + 'px';
+                    p.style.width = size;
+                    p.style.height = size;
+                }
+
+                p.style.left = Math.random() * 100 + 'vw';
+                const duration = Math.random() * 3 + 5 + 's';
+                p.style.animationDuration = duration + ', ' + (Math.random() * 2 + 2) + 's';
+                
+                container.appendChild(p);
+                setTimeout(() => p.remove(), 8000);
+            }, 400);
+        }
+
+        startRealisticRain();
+    </script>
+</body>
+</html>

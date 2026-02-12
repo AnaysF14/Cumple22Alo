@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300&display=swap" rel="stylesheet">
+    <style>
+        /* --- ESTILOS BASE --- */
+        body { 
+            background-color: #fdfaf0; 
+            margin: 0; 
+            padding: 20px; 
+            display: flex; 
+            flex-direction: column;
+            align-items: center;
+            font-family: 'Poppins', sans-serif; 
+            min-height: 100vh;
+            overflow-x: hidden; 
+        }
+
+        /* --- CONTENEDOR ESTÁTICO --- */
+        .letter-container { 
+            background: #fff; 
+            max-width: 600px; 
+            width: 90%; 
+            padding: 40px; 
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05); 
+            border: 1px solid #e2dcc5; 
+            position: relative; 
+            margin-top: 20px;
+        }
+
+        .letter-container::before { 
+            content: ''; 
+            position: absolute; 
+            top: 10px; left: 10px; right: 10px; bottom: 10px; 
+            border: 1px solid #f0e6d2; 
+            pointer-events: none; 
+        }
+
+        h1 { 
+            font-family: 'Playfair Display', serif; 
+            color: #6a040f; 
+            text-align: center; 
+            font-size: clamp(1.5rem, 6vw, 2.5rem); 
+            margin-bottom: 40px; 
+        }
+
+        /* --- ANIMACIONES DE ENTRADA Y SALIDA --- */
+        p, .signature { 
+            font-family: 'Playfair Display', serif; 
+            font-size: clamp(1.1rem, 4vw, 1.25rem); 
+            line-height: 1.8; 
+            color: #333; 
+            margin-bottom: 25px; 
+            text-align: justify; 
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); /* Transición más fluida */
+        }
+
+        /* Estados iniciales */
+        .from-left { transform: translateX(-40px); }
+        .from-right { transform: translateX(40px); }
+        .from-zoom { transform: scale(0.9); }
+
+        /* Clase que activa la visibilidad (al bajar y subir) */
+        .reveal.visible {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+        }
+
+        .signature { 
+            text-align: right; 
+            margin-top: 50px; 
+            font-style: italic; 
+            font-size: 1.4rem; 
+            color: #6a040f; 
+        }
+
+        .back-link { 
+            display: block; 
+            text-align: center; 
+            margin: 40px 0; 
+            color: #457b9d; 
+            text-decoration: none; 
+            font-size: 0.9rem; 
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 480px) {
+            .letter-container { padding: 30px 20px; }
+            p { text-align: left; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="letter-container">
+        <h1>FELIZ CUMPLEAÑOS, BONITA</h1>
+
+        <p class="reveal from-left">Celebrar tu vida hoy es un privelegio que agradezco que me lo permitas disfrutar a tu lado. 
+            A tus 22 años, posees una combinación admirable de resiliencia, amabilidad y bondad que no se encuentra fácilmente en las personas. 
+            Me inspira ver cómo cada reto que se te presenta lo conviertes en una lección y cada sueño buscas la manera de cumplirlo.</p>
+
+        <p class="reveal from-right">No solo celebró un año más en el calendario, sino celebro tu grandiosa personalidad que con ella das felicidad a quienes tenemos la suerte de conocerte. 
+            Tienes esa capacidad única de hacer que los demás se sientan especiales con solo una palabra o una sonrisa y ese es un don que merece ser celebrado hoy y todos los días.
+            Por esas y más razones mereces un libro entero que cuente lo hermosa que eres. </p>
+
+        <p class="reveal from-zoom">Deseo que este nuevo año de tu vida esté lleno de aventuras con quienes amas. 
+            Que nunca te falten motivos para seguir adelante, recuerda que puedes con todo, pero no con todo a la vez
+            y reconoce el gran esfuerzo que haces todos los días porque haces demasiado mujer o lo haré yo con mucho gusto
+            porque reconozco todo el empeño que dedicas para mejorar.</p>
+
+        <p class="reveal from-left">Hay personas que no solo pasan por la vida, sino que la iluminan y mejoran la vida de los demás, tu eres eso para mí.
+            Aunque apenas nos estemos conociendo, me doy cuenta de que eres el evento más bonito que quiero conservar para toda la vida. 
+            22 años no son solo una número; son un historial de momentos tantos buenos y malos, de sueños cumplidos y de esa magia tuya que transforma lo ordinario en algo extraordinario.</p>
+
+        <p class="reveal from-right">Gracias por dejarme ser parte de tu vida, por la confianza y cariño, por ser una persona tan maravillosa. 
+            Tienes una esencia tan linda que haces mucho con tan solo estar para las personas. 
+            Eres una persona de la cual aprendo mucho todo los días, porque tienes una inteligencia, razonamiento y sabiduría impresionante.</p>
+
+        <p class="reveal from-zoom">Me emociona todo lo que ya vivimos, pero me emociona más un futuro de aventuras juntas. 
+            Sé que nos esperan viajes, risas, momentos y mil aventuras más. 
+            No importa nada, siempre elegiría coincidir contigo una y otra vez. 
+            Te mereces todo lo bueno que tienes y que vas a tener, porque veo como te esfuerzas cada día, 
+            porque quiero que todo te salga bien, quiero verte triunfar y ganando en esta vida, porque se que lo conseguiras.</p>
+
+        <p class="reveal from-left">Sigue disfrutando, viviendo y construyendo la vida que tanto deseas y que vas logrando poco a poco.
+            Quiero cuidarte y demostrarte lo mucho que te quiero, porque una persona como tu no se encuentra tan fácil y esta amistad que estamos
+            formando no quiero que sea tan solo una etapa, porque te volviste indeleble para mí.
+        </p>
+
+        <p class="reveal from-right">Se lo complicado que puede ser decir las cosas cuando no están del todo bien, 
+            pero me gustaría saberlas, ayudarte o solo escucharte, porque a mi si me importas, me importa tu bienestar y no se me hace justo estar
+            solo en los buenos momentos de tu vida, yo quiero estar tanto en lo bueno y complicado de tu vida si tu me lo permites. 
+            Si me necesitas, aquí estoy.</p>
+
+        <p class="reveal from-zoom">No importa cuántos años pasen o lo que pase en nuestras vidas, cuentas conmigo para lo que sea, 
+            no me iré hasta que sea tu decisión que lo haga y en ningún momento será mi intención lastimarte con mis actos o palabras,
+            porque en verdad me hace muy feliz tenerte en mi vida y se que cualquier persona debería de estarlo con tenerte. 
+        </p>
+
+        <p class="reveal from-zoom"> La verdad me da miedo perderte porque me encariñe contigo de una forma que no lo hago con mucha gente 
+            y se que es por que eres un ser lleno de felicidad que contagias a los demás y por tan buena persona que eres.
+            Tu vales muchísimo, tienes un alma hermosa y siempre voy a buscar la forma de hacerte ver la mujer tan increíble que eres.
+        </p>
+
+        <p class="reveal from-left">Sigue cumpliendo todas tus metas, porque yo se que lograrás cada uno de ellos 
+            y que yo estaré aquí para celebrarlos todos. Feliz cumpleaños, eres de mis personas favoritas.</p>
+
+        <div class="signature reveal from-zoom">Con todo mi cariño, <br> Anays Flores</div>
+    </div>
+
+    <a href="regalo.html" class="back-link">⬅ Volver a los sobres</a>
+
+    <script>
+        // --- CONFIGURACIÓN DEL OBSERVADOR ---
+        const options = {
+            threshold: 0.1, // Se activa pronto al entrar/salir
+            rootMargin: "0px 0px -50px 0px" // Margen para que no se oculte justo en el borde
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Cuando entra en pantalla (bajando o subiendo)
+                    entry.target.classList.add('visible');
+                } else {
+                    // Cuando sale de pantalla (bajando o subiendo)
+                    entry.target.classList.remove('visible');
+                }
+            });
+        }, options);
+
+        // Aplicamos el observador a todos los elementos con la clase reveal
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
